@@ -1,52 +1,78 @@
-import { Body, Controller, Post, Get, Param, UseGuards, Query } from '@nestjs/common';
+import { Controller, Post, Get, Param, UseGuards, Body, Request, Query, UnauthorizedException } from '@nestjs/common';
 import { SolicitudesService } from './solicitudes.service';
 import { CreateSolicitudDto } from './dto/create-solicitud.dto';
 import { FiltrarSolicitudesDto } from './dto/filtrar-solicitudes.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
-import { EstatusSolicitud } from '../entities/solicitud-facturacion.entity'; // ← IMPORTA ESTO
 
 @Controller('solicitudes')
 @UseGuards(JwtAuthGuard)
 export class SolicitudesController {
-    constructor(private solicitudesService: SolicitudesService) { }
+    constructor(private readonly solicitudesService: SolicitudesService) { }
 
-    // ✅ POST para crear solicitud (esto ya lo tienes bien)
+
     @Post()
-    async create(@Body() createSolicitudDto: CreateSolicitudDto) {
-        return this.solicitudesService.create(createSolicitudDto);
-    }
+    @UseGuards(JwtAuthGuard)
+async create(
+  @Body() createSolicitudDto: CreateSolicitudDto,
+  @Request() req,
+) {
+  // 👇 LOG PARA VERIFICAR
+  console.log('🟢 Token userId:', req.user.userId);
+  
+  if (!req.user.userId) {
+    throw new Error('No se pudo obtener el usuario del token');
+  }
 
-    // ✅ NUEVO método para procesar OCR
-    @Post(':id/procesar-ocr')
-    async procesarOCR(@Param('id') id: string) {
-        const datosSimulados = {
-            monto_total: 1500.50,
-            fecha: new Date().toISOString().split('T')[0],
-            rfc_emisor: 'XAXX010101000',
-            nombre_emisor: 'Hotel Ejemplo S.A. de C.V.',
-            concepto: 'Hospedaje',
-        };
-
-        await this.solicitudesService.updateStatus(
-            id,
-            EstatusSolicitud.DATOS_EXTRAIDOS,
-            datosSimulados
-        );
-
-        return {
-            mensaje: 'Procesamiento OCR simulado exitosamente',
-            solicitud_id: id,
-            datos: datosSimulados,
-        };
-    }
+  return this.solicitudesService.create({
+    ...createSolicitudDto,
+    usuario_id: req.user.userId,  // ← ¡ESTA LÍNEA ES CRÍTICA!
+  });
+}
 
     @Get()
-    async findAll(@Query() filters: FiltrarSolicitudesDto) {
-        return this.solicitudesService.findAll(filters);
+    async findAll(
+        @Query() filters: FiltrarSolicitudesDto,
+        @Request() req,
+    ) {
+        // Filtrar por usuario automáticamente
+        return this.solicitudesService.findAll({
+            ...filters,
+            usuario_id: req.user.userId,
+        });
     }
 
     @Get(':id')
-    async findOne(@Param('id') id: string) {
-        return this.solicitudesService.findOne(id);
+    async findOne(
+        @Param('id') id: string,
+        @Request() req,
+    ) {
+        const solicitud = await this.solicitudesService.findOne(id);
+
+        // Verificar que pertenece al usuario
+        if (solicitud.usuario?.id !== req.user.userId) {  // ← CORREGIDO
+            throw new UnauthorizedException('Esta solicitud no te pertenece');
+        }
+
+        return solicitud;
     }
+
+    @Get(':id/autofill')
+async getAutofill(
+  @Param('id') id: string,
+  @Request() req,
+) {
+  const solicitud = await this.solicitudesService.findOne(id);
+
+  if (solicitud.usuario?.id !== req.user.userId) {
+    throw new UnauthorizedException();
+  }
+
+  const data = solicitud.datos_extraidios;
+
+  return {
+    emisor: data?.emisor,
+    receptor: data?.receptor,
+    ticket: data?.ticket,
+  };
+}
 }

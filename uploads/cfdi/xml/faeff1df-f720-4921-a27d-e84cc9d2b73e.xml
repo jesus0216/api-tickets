@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-17T20:41:56" Folio="6271081184" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="1000.00" Total="1000.00">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="FENTO S.A DE C.V." RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="DCO0041001V40 " Nombre="DITTA CONSULTING" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="45" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SUPER" ValorUnitario="22.22" Importe="999.99"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="45" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="CVE" ValorUnitario="22.22" Importe="999.99"/>
+  </cfdi:Conceptos>
+</cfdi:Comprobante>

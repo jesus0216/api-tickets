@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-18T20:56:09" Folio="" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="0.00" Total="528.00">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="SANBORN'S" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="R92WHSM02221" Nombre="Grupo Panam de México, S.A. de C.V." UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS PRESENTA ESPECIAL" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS FLASH ESPECIAL" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS NEW SUICIDE SQUAD ES" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS ABSOLUTE PROMOCION R" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS MUJER MARAVILLA ESPE" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS AQUAMAN ESPECIAL" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS LIGA DE LA JUSTICIA" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS BATMAN ESPECIAL" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS SUPERMAN ESPECIAL" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS DETECTIVE COMICS ESP" ValorUnitario="0.00" Importe="0.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DC COMICS LANTERNA VERDE ESPE" ValorUnitario="0.00" Importe="0.00"/>
+  </cfdi:Conceptos>
+</cfdi:Comprobante>

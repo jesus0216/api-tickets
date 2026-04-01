@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-18T20:25:37" Folio="21060739" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="865.27" Total="1000.00">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="Proveedor" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="R92WHSM02221" Nombre="Grupo Panam de México, S.A. de C.V." UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="REGULAR B7 OCTANOS" ValorUnitario="20.89" Importe="1000.00"/>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="134.73">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="865.27" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="134.73"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-17T16:15:11" Folio="" Serie="" FormaPago="04" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="277.00" Total="277.00">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="PREMIUM RESTAURANT BRANDS SOFI PL DE CV" RegimenFiscal="Persona Moral Régimen General de Ley"/>
+  <cfdi:Receptor Rfc="DCO0041001V40 " Nombre="DITTA CONSULTING" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="KFC Cuernavaca" ValorUnitario="277.00" Importe="277.00"/>
+  </cfdi:Conceptos>
+</cfdi:Comprobante>

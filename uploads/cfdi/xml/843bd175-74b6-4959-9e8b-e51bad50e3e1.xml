@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-17T17:40:55" Folio="102784" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="31.20" Total="37.30">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="CWin Systems" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="DCO0041001V40 " Nombre="DITTA CONSULTING" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="ACE C'DONY FLORAL 1/1Kg L-18" ValorUnitario="26.69" Importe="26.69"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="EJOTE ENTERO CORTADO S/L 17/411" ValorUnitario="10.50" Importe="10.50"/>
+  </cfdi:Conceptos>
+</cfdi:Comprobante>

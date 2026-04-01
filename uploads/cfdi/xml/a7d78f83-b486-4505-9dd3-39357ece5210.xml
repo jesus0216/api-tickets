@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-17T17:33:50" Folio="0451201306202400086" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="7.45" Total="8.20">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="McDonald's Sistemas de España, INC" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="DCO0041001V40 " Nombre="DITTA CONSULTING" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="TOMAR" ValorUnitario="7.45" Importe="7.45"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="COCA MEN GR" ValorUnitario="7.45" Importe="7.45"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="MENU GR CUARTO" ValorUnitario="6.90" Importe="6.90"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="CHICK-CHESE" ValorUnitario="1.30" Importe="1.30"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="PAT LUXE MENU GR" ValorUnitario="7.45" Importe="7.45"/>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="0.75">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="7.45" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="0.75"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

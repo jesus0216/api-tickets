@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-17T16:01:47" Folio="" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="60.00" Total="90.00">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="VENTA EN LINEA 800 000 10022 OPCION 3" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="TE011RA65PI2O" Nombre="Tecnologías Rappi, S.A.P.I. de C.V." UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="4 X $37.50" ValorUnitario="150.00" Importe="150.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="EC ST CLA 1.5L" ValorUnitario="129.00" Importe="129.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="EC ENVIO GRATIS" ValorUnitario="39.00" Importe="39.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="DOMICILIO" ValorUnitario="60.00" Importe="60.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="Producto" ValorUnitario="60.00" Importe="60.00"/>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="24.00">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="60.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="24.00"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

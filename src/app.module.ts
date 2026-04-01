@@ -1,17 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
+import { ServeStaticModule } from '@nestjs/serve-static'; // ← AGREGAR
+import { join } from 'path';                              // ← AGREGAR
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
-import { SolicitudFacturacion } from './entities/solicitud-facturacion.entity';
-import { Usuario } from './entities/usuario.entity';
-import { Emisor } from './entities/emisor.entity';
-import { Receptor } from './entities/receptor.entity';
 import { AuthModule } from './auth/auth.module';
 import { SolicitudesModule } from './solicitudes/solicitudes.module';
 import { UsuariosModule } from './usuarios/usuarios.module';
 import { OcrModule } from './ocr/ocr.module';
-import { CfdiModule } from './cfdi/cfdi.module';  
+import { CfdiModule } from './cfdi/cfdi.module';
 
 @Module({
   imports: [
@@ -19,7 +17,13 @@ import { CfdiModule } from './cfdi/cfdi.module';
       isGlobal: true,
       envFilePath: '.env',
     }),
-    
+
+    // ── Servir archivos estáticos ──────────────────
+    ServeStaticModule.forRoot({
+      rootPath: join(process.cwd(), 'public'),  // carpeta donde va el HTML
+      serveRoot: '/',                            // accesible desde la raíz
+    }),
+
     TypeOrmModule.forRootAsync({
       imports: [ConfigModule],
       useFactory: (configService: ConfigService) => ({
@@ -29,13 +33,9 @@ import { CfdiModule } from './cfdi/cfdi.module';
         username: configService.get('DB_USERNAME'),
         password: configService.get('DB_PASSWORD'),
         database: configService.get('DB_DATABASE'),
-        entities: [
-          SolicitudFacturacion,
-          Usuario,
-          Emisor,
-          Receptor
-        ],
+        entities: [__dirname + '/entities/*.entity{.ts,.js}'],
         synchronize: configService.get('DB_SYNCHRONIZE') === 'true',
+        ssl: { rejectUnauthorized: false },
         logging: true,
       }),
       inject: [ConfigService],
@@ -44,8 +44,8 @@ import { CfdiModule } from './cfdi/cfdi.module';
     AuthModule,
     SolicitudesModule,
     UsuariosModule,
-    OcrModule, 
-    CfdiModule,  // ← AGREGAR AQUÍ
+    OcrModule,
+    CfdiModule,
   ],
   controllers: [AppController],
   providers: [AppService],

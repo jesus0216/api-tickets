@@ -21,6 +21,7 @@ async function bootstrap() {
   
   const port = process.env.PORT || 3001;
   await app.listen(port);
+  // Mostrar URL de la API y uploads
   
   console.log(`🚀 API corriendo en: http://localhost:${port}`);
   console.log(`📁 Uploads disponibles en: http://localhost:${port}/uploads`);

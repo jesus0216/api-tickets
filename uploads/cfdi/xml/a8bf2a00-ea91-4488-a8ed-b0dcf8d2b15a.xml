@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-17T17:27:26" Folio="T010 01333" Serie="" FormaPago="04" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="846.00" Total="761.40">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="EMPRESA DE DEMOSTRACION" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="DCO0041001V40 " Nombre="DITTA CONSULTING" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="4" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="Jerex Camisa Sport Multi Lineas Blanco Ex" ValorUnitario="47.25" Importe="189.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="Jerex Camisa Multi Cuadros Fondo Blanco Lila Extrgrande Para Cuate" ValorUnitario="436.00" Importe="436.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="Azuch Camisa Fondo de Color Azul Ch" ValorUnitario="210.00" Importe="210.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="Cafira Camisa Clasica Multi Rayas Taf Gr" ValorUnitario="80.00" Importe="80.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="Jerex Camisa Clasica Multi Cuadros de Algodon Verde Ex" ValorUnitario="-60.00" Importe="-60.00"/>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="56.61">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="846.00" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="56.61"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

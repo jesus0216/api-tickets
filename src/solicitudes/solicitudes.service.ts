@@ -1,75 +1,94 @@
 import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { SolicitudFacturacion, EstatusSolicitud } from '../entities/solicitud-facturacion.entity';
+import { SolicitudFacturacion, EstatusSolicitud, } from '../entities/solicitud-facturacion.entity';
+import { CreateSolicitudDto } from './dto/create-solicitud.dto';
 
 @Injectable()
 export class SolicitudesService {
-    constructor(
-        @InjectRepository(SolicitudFacturacion)
-        private solicitudRepository: Repository<SolicitudFacturacion>,
-    ) { }
 
-    // En solicitudes.service.ts
-    async create(createSolicitudDto: any): Promise<SolicitudFacturacion> {
-        const solicitud = this.solicitudRepository.create({
-            ...createSolicitudDto,
-            estatus: EstatusSolicitud.PENDIENTE_OCR,
-        });
+  constructor(
+    @InjectRepository(SolicitudFacturacion)
+    private solicitudRepository: Repository<SolicitudFacturacion>,
+  ) {}
 
-        const saved = await this.solicitudRepository.save(solicitud);
+  async create(createSolicitudDto: CreateSolicitudDto): Promise<SolicitudFacturacion> {
 
-        // TypeScript a veces piensa que saved puede ser un array
-        // Esto asegura que devolvemos un solo objeto
-        if (Array.isArray(saved)) {
-            return saved[0];
-        }
+  if (!createSolicitudDto.usuario_id) {
+    throw new Error('El usuario_id es obligatorio');
+  }
 
-        return saved;
+  console.log('📝 Creando solicitud para usuario:', createSolicitudDto.usuario_id);
+
+  const solicitud = this.solicitudRepository.create({
+  imagen_url: createSolicitudDto.imagen_url,
+  estatus: EstatusSolicitud.PENDIENTE_OCR,
+
+  usuario: { id: createSolicitudDto.usuario_id },
+
+  emisor: createSolicitudDto.emisor_id
+    ? { id: createSolicitudDto.emisor_id }
+    : undefined, // 👈 NUNCA null
+
+  receptor: createSolicitudDto.receptor_id
+    ? { id: createSolicitudDto.receptor_id }
+    : undefined, // 👈 NUNCA null
+});
+  return await this.solicitudRepository.save(solicitud);
+}
+
+  async findAll(filters?: any): Promise<SolicitudFacturacion[]> {
+
+    const queryBuilder = this.solicitudRepository.createQueryBuilder('solicitud');
+
+    if (filters?.estatus) {
+      queryBuilder.andWhere('solicitud.estatus = :estatus', { estatus: filters.estatus });
     }
 
-    async findAll(filters?: any): Promise<SolicitudFacturacion[]> {
-        const queryBuilder = this.solicitudRepository.createQueryBuilder('solicitud');
-
-        if (filters?.estatus) {
-            queryBuilder.andWhere('solicitud.estatus = :estatus', { estatus: filters.estatus });
-        }
-
-        if (filters?.usuario_id) {
-            queryBuilder.andWhere('solicitud.usuario_id = :usuario_id', { usuario_id: filters.usuario_id });
-        }
-
-        return await queryBuilder
-            .orderBy('solicitud.fecha_creacion', 'DESC')
-            .getMany();
+    if (filters?.usuario_id) {
+      queryBuilder.andWhere('solicitud.usuario_id = :usuario_id', {
+        usuario_id: filters.usuario_id,
+      });
     }
 
-    async findOne(id: string): Promise<SolicitudFacturacion> {
-        const solicitud = await this.solicitudRepository.findOne({
-            where: { id },
-            relations: ['usuario', 'emisor', 'receptor'],
-        });
+    return await queryBuilder
+      .orderBy('solicitud.fecha_creacion', 'DESC')
+      .getMany();
+  }
 
-        if (!solicitud) {
-            throw new Error(`Solicitud con ID ${id} no encontrada`);
-        }
+  async findOne(id: string): Promise<SolicitudFacturacion> {
 
-        return solicitud;
+    const solicitud = await this.solicitudRepository.findOne({
+      where: { id },
+      relations: ['usuario'],
+    });
+
+    if (!solicitud) {
+      throw new Error(`Solicitud con ID ${id} no encontrada`);
     }
 
-    async updateStatus(id: string, estatus: EstatusSolicitud, datosExtraidios?: any): Promise<void> {
-        await this.solicitudRepository.update(id, {
-            estatus,
-            datos_extraidios: datosExtraidios,
-        });
-    }
+    return solicitud;
+  }
 
-    async update(id: string, updateSolicitudDto: any): Promise<SolicitudFacturacion> {
-        await this.solicitudRepository.update(id, updateSolicitudDto);
-        return await this.findOne(id);
-    }
+  async update(id: string, updateData: any): Promise<SolicitudFacturacion> {
 
-    async remove(id: string): Promise<void> {
-        await this.solicitudRepository.delete(id);
-    }
+    await this.solicitudRepository.update(id, updateData);
+    return this.findOne(id);
+  }
+
+  async updateStatus(
+    id: string,
+    estatus: EstatusSolicitud,
+    datosExtraidios?: any,
+  ): Promise<void> {
+
+    await this.solicitudRepository.update(id, {
+      estatus,
+      datos_extraidios: datosExtraidios,
+    });
+  }
+
+  async remove(id: string): Promise<void> {
+    await this.solicitudRepository.delete(id);
+  }
 }

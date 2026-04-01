@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-18T20:09:28" Folio="00000003951152" Serie="" FormaPago="04" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="500.10" Total="500.10">
+  <cfdi:Emisor Rfc="PME380607P35" Nombre="Pemex" RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="R92WHSM02221" Nombre="Grupo Panam de México, S.A. de C.V." UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="24.408" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="MAGNA" ValorUnitario="20.49" Importe="500.10"/>
+  </cfdi:Conceptos>
+</cfdi:Comprobante>

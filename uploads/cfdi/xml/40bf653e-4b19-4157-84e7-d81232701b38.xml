@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-23T18:27:10" Folio="00000003951152" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="0.00" Total="500.10">
+  <cfdi:Emisor Rfc="SLS920303JH5" Nombre="Servicio Lomas de Sotelo, S.A. de C.V." RegimenFiscal="601"/>
+  <cfdi:Receptor Rfc="LAO1141721h60" Nombre="Grupo Panam de México, S.A. de C.V." UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="20.49" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="MAGNA" ValorUnitario="24.41" Importe="500.10"/>
+  </cfdi:Conceptos>
+</cfdi:Comprobante>

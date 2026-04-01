@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal de Facturación Electrónica</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sat-navy: #002B5B;
+    --sat-blue: #003876;
+    --sat-gold: #C8A84B;
+    --sat-red: #B5191E;
+    --bg: #F0F4F8;
+    --surface: #FFFFFF;
+    --surface2: #F7F9FC;
+    --border: #DDE3EC;
+    --text: #1A2438;
+    --muted: #6B7A99;
+    --success: #1A7A4A;
+    --success-bg: #E6F4ED;
+    --error: #B5191E;
+    --error-bg: #FDECEA;
+    --radius: 10px;
+    --shadow: 0 2px 12px rgba(0,43,91,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,43,91,0.13);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--sat-navy);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .sat-logo {
+    width: 42px; height: 42px;
+    background: var(--sat-gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--sat-navy);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+  .header-text h1 {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+  }
+  .header-text p {
+    color: rgba(255,255,255,0.55);
+    font-size: 11.5px;
+    margin-top: 1px;
+  }
+  .header-badge {
+    margin-left: auto;
+    background: rgba(200,168,75,0.18);
+    border: 1px solid rgba(200,168,75,0.4);
+    color: var(--sat-gold);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── BANNER DE DATOS DETECTADOS ── */
+  #detected-banner {
+    background: linear-gradient(135deg, #E6F4ED 0%, #D0EDDF 100%);
+    border-bottom: 2px solid #1A7A4A;
+    display: none;
+  }
+  .detected-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .detected-icon {
+    width: 32px; height: 32px;
+    background: var(--success);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .detected-text strong { color: var(--success); font-size: 13px; display: block; }
+  .detected-text span { color: #2D6A4F; font-size: 12px; }
+
+  /* ── LAYOUT ── */
+  .page {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 28px 24px 60px;
+  }
+
+  /* ── STEPPER ── */
+  .stepper {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin-bottom: 32px;
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+  }
+  .step-num {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--border);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s;
+  }
+  .step.active .step-num { background: var(--sat-blue); color: white; }
+  .step.done .step-num { background: var(--success); color: white; }
+  .step-label { font-size: 12px; font-weight: 500; color: var(--muted); transition: color 0.3s; }
+  .step.active .step-label { color: var(--sat-blue); font-weight: 600; }
+  .step.done .step-label { color: var(--success); }
+  .step-divider { flex: 0 0 24px; height: 1px; background: var(--border); margin: 0 4px; }
+
+  /* ── SECCIÓN ── */
+  .section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    overflow: hidden;
+    display: none;
+  }
+  .section.active { display: block; animation: slideIn 0.3s ease; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section-header {
+    background: var(--sat-navy);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-icon {
+    width: 28px; height: 28px;
+    background: rgba(200,168,75,0.2);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .section-header h2 {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .section-header .autofill-badge {
+    margin-left: auto;
+    background: rgba(200,168,75,0.25);
+    border: 1px solid rgba(200,168,75,0.5);
+    color: var(--sat-gold);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 12px;
+    letter-spacing: 0.3px;
+  }
+  .section-body { padding: 20px; }
+
+  /* ── TICKET PREVIEW ── */
+  .ticket-preview {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 10px;
+  }
+  .ticket-field { }
+  .ticket-field-label { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .ticket-field-value { font-size: 13px; font-weight: 500; color: var(--text); font-family: 'DM Mono', monospace; }
+  .ticket-field-value.highlight { color: var(--sat-blue); font-weight: 600; }
+  .ticket-field-value.null { color: var(--muted); font-style: italic; font-family: 'DM Sans', sans-serif; font-size: 12px; }
+
+  /* ── GRID FORMULARIO ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid.cols-3 { grid-template-columns: 1fr 1fr 1fr; }
+  .form-grid.col-full { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .form-grid, .form-grid.cols-3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── CAMPO ── */
+  .field { display: flex; flex-direction: column; gap: 5px; }
+  .field.span-2 { grid-column: span 2; }
+  .field label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field label .auto-tag {
+    background: #E8F0FE;
+    color: #1A56DB;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 8px;
+    letter-spacing: 0.3px;
+  }
+  .field label .req { color: var(--error); }
+
+  input, select, textarea {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    padding: 9px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+    width: 100%;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--sat-blue);
+    box-shadow: 0 0 0 3px rgba(0,56,118,0.09);
+  }
+  input.autofilled {
+    border-color: #1A7A4A;
+    background: #F0FAF5;
+  }
+  input.autofilled:focus {
+    border-color: #1A7A4A;
+    box-shadow: 0 0 0 3px rgba(26,122,74,0.1);
+  }
+  select { cursor: pointer; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A99' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+  textarea { resize: vertical; min-height: 70px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 20px 0;
+  }
+
+  /* ── ACCIONES ── */
+  .actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 20px;
+    border-radius: 7px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-primary {
+    background: var(--sat-blue);
+    color: white;
+  }
+  .btn-primary:hover { background: #002B5B; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0,56,118,0.25); }
+  .btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--sat-blue); color: var(--sat-blue); }
+  .btn-download {
+    background: linear-gradient(135deg, #1A7A4A, #166040);
+    color: white;
+    font-size: 13px;
+    padding: 9px 20px;
+  }
+  .btn-download:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,122,74,0.3); }
+  .btn-sat {
+    background: linear-gradient(135deg, var(--sat-red), #8B1015);
+    color: white;
+    font-size: 14px;
+    padding: 11px 28px;
+  }
+  .btn-sat:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(181,25,30,0.3); }
+
+  /* ── RESUMEN FINAL ── */
+  #step-resumen { display: none; }
+  .resumen-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .resumen-header {
+    background: linear-gradient(135deg, var(--sat-navy), var(--sat-blue));
+    padding: 20px 24px;
+    text-align: center;
+    color: white;
+  }
+  .resumen-header .check-circle {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    margin: 0 auto 10px;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+  .resumen-header h2 { font-size: 18px; font-weight: 700; }
+  .resumen-header p { font-size: 12.5px; opacity: 0.75; margin-top: 4px; }
+
+  .resumen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .resumen-item {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .resumen-item:nth-child(even) { border-right: none; }
+  .resumen-item label { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+  .resumen-item span { font-size: 13.5px; font-weight: 500; color: var(--text); }
+  .resumen-item span.mono { font-family: 'DM Mono', monospace; font-size: 12.5px; }
+  .resumen-total {
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--sat-navy);
+    color: white;
+  }
+  .resumen-total span { font-size: 13px; opacity: 0.8; }
+  .resumen-total strong { font-size: 22px; font-family: 'DM Mono', monospace; }
+
+  .sat-redirect-box {
+    background: linear-gradient(135deg, #FFF8E7, #FEF3C7);
+    border: 1.5px solid var(--sat-gold);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .sat-redirect-box h3 { font-size: 15px; color: var(--sat-navy); margin-bottom: 6px; }
+  .sat-redirect-box p { font-size: 12px; color: var(--muted); margin-bottom: 16px; line-height: 1.6; }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    border-radius: 7px;
+    padding: 10px 14px;
+    font-size: 12px;
+    color: #3730A3;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--sat-navy);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    z-index: 999;
+    animation: toastIn 0.3s ease;
+  }
+  @keyframes toastIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="sat-logo">SAT</div>
+    <div class="header-text">
+      <h1>Portal de Facturación Electrónica</h1>
+      <p>Servicio de Administración Tributaria · México</p>
+    </div>
+    <div class="header-badge">CFDI 4.0</div>
+  </div>
+</header>
+
+<!-- BANNER DATOS DETECTADOS -->
+<div id="detected-banner">
+  <div class="detected-inner">
+    <div class="detected-icon">✓</div>
+    <div class="detected-text">
+      <strong>Datos del ticket detectados automáticamente</strong>
+      <span id="detected-summary">Los campos marcados con AUTO fueron pre-llenados desde tu comprobante.</span>
+    </div>
+  </div>
+</div>
+
+<div class="page">
+
+  <!-- STEPPER -->
+  <div class="stepper">
+    <div class="step active" id="st1">
+      <div class="step-num">1</div>
+      <div class="step-label">Datos del Emisor</div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="st2">
+      <div class="step-num">2</div>
+      <div class="step-label">Datos del Receptor</div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="st3">
+      <div class="step-num">3</div>
+      <div class="step-label">Comprobante</div>
+    </div>
+    <div class="step-divider"></div>
+    <div class="step" id="st4">
+      <div class="step-num">4</div>
+      <div class="step-label">Confirmar</div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 1: EMISOR ══ -->
+  <div class="section active" id="step-1">
+    <div class="section-header">
+      <div class="section-icon">🏢</div>
+      <h2>Datos del Emisor (Establecimiento)</h2>
+      <span class="autofill-badge" id="badge-emisor" style="display:none">✦ AUTO-LLENADO</span>
+    </div>
+    <div class="section-body">
+      <div id="ticket-preview-box" style="display:none">
+        <div class="info-box">
+          ℹ️ Estos datos fueron extraídos automáticamente del ticket. Verifica que sean correctos antes de continuar.
+        </div>
+        <div class="ticket-preview" id="ticket-preview"></div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>RFC Emisor <span class="req">*</span> <span class="auto-tag" id="auto-rfc" style="display:none">AUTO</span></label>
+          <input type="text" id="rfc_emisor" placeholder="WAL9709244W4" maxlength="13" style="text-transform:uppercase">
+        </div>
+        <div class="field">
+          <label>Nombre / Razón Social <span class="req">*</span> <span class="auto-tag" id="auto-nombre" style="display:none">AUTO</span></label>
+          <input type="text" id="nombre_emisor" placeholder="WALMART DE MEXICO SA DE CV">
+        </div>
+        <div class="field">
+          <label>Régimen Fiscal <span class="auto-tag" id="auto-regimen" style="display:none">AUTO</span></label>
+          <select id="regimen_fiscal">
+            <option value="">— Seleccionar —</option>
+            <option value="601">601 - General de Ley Personas Morales</option>
+            <option value="603">603 - Personas Morales con Fines no Lucrativos</option>
+            <option value="605">605 - Sueldos y Salarios</option>
+            <option value="606">606 - Arrendamiento</option>
+            <option value="612">612 - Personas Físicas con Actividades Empresariales</option>
+            <option value="616">616 - Sin obligaciones fiscales</option>
+            <option value="621">621 - Incorporación Fiscal</option>
+            <option value="625">625 - Régimen de las Actividades Empresariales</option>
+            <option value="626">626 - Régimen Simplificado de Confianza</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Código Postal <span class="auto-tag" id="auto-cp" style="display:none">AUTO</span></label>
+          <input type="text" id="codigo_postal_emisor" placeholder="06600" maxlength="5">
+        </div>
+        <div class="field span-2">
+          <label>Dirección <span class="auto-tag" id="auto-dir" style="display:none">AUTO</span></label>
+          <input type="text" id="direccion_emisor" placeholder="Av. Principal #123, Col. Centro, Ciudad de México">
+        </div>
+        <div class="field">
+          <label>No. de Ticket / Folio <span class="auto-tag" id="auto-folio" style="display:none">AUTO</span></label>
+          <input type="text" id="folio" placeholder="0001234">
+        </div>
+        <div class="field">
+          <label>Fecha del Ticket <span class="auto-tag" id="auto-fecha" style="display:none">AUTO</span></label>
+          <input type="text" id="fecha_ticket" placeholder="DD/MM/AAAA">
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" onclick="goStep(2)">Siguiente → Receptor</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2: RECEPTOR ══ -->
+  <div class="section" id="step-2">
+    <div class="section-header">
+      <div class="section-icon">👤</div>
+      <h2>Datos del Receptor (Quien Factura)</h2>
+    </div>
+    <div class="section-body">
+      <div class="form-grid">
+        <div class="field">
+          <label>RFC Receptor <span class="req">*</span></label>
+          <input type="text" id="rfc_receptor" placeholder="XAXX010101000" maxlength="13" style="text-transform:uppercase">
+        </div>
+        <div class="field">
+          <label>Razón Social / Nombre <span class="req">*</span></label>
+          <input type="text" id="nombre_receptor" placeholder="MI EMPRESA SA DE CV">
+        </div>
+        <div class="field">
+          <label>Alias (Referencia)</label>
+          <input type="text" id="alias_receptor" placeholder="Mi empresa principal">
+        </div>
+        <div class="field">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="email_receptor" placeholder="facturacion@empresa.com">
+        </div>
+        <div class="field">
+          <label>Código Postal <span class="req">*</span></label>
+          <input type="text" id="cp_receptor" placeholder="06600" maxlength="5">
+        </div>
+        <div class="field">
+          <label>Régimen Fiscal <span class="req">*</span></label>
+          <select id="regimen_receptor">
+            <option value="">— Seleccionar —</option>
+            <option value="601">601 - General de Ley Personas Morales</option>
+            <option value="605">605 - Sueldos y Salarios</option>
+            <option value="606">606 - Arrendamiento</option>
+            <option value="612">612 - Personas Físicas con Actividades Empresariales</option>
+            <option value="616">616 - Sin obligaciones fiscales</option>
+            <option value="621">621 - Incorporación Fiscal</option>
+            <option value="626">626 - Régimen Simplificado de Confianza</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="goStep(1)">← Anterior</button>
+      <button class="btn btn-primary" onclick="goStep(3)">Siguiente → Comprobante</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3: COMPROBANTE ══ -->
+  <div class="section" id="step-3">
+    <div class="section-header">
+      <div class="section-icon">📄</div>
+      <h2>Datos del Comprobante</h2>
+      <span class="autofill-badge" id="badge-comp" style="display:none">✦ AUTO-LLENADO</span>
+    </div>
+    <div class="section-body">
+      <div class="form-grid cols-3">
+        <div class="field">
+          <label>Uso de CFDI <span class="req">*</span> <span class="auto-tag" id="auto-uso" style="display:none">AUTO</span></label>
+          <select id="uso_cfdi">
+            <option value="G03">G03 - Gastos en general</option>
+            <option value="G01">G01 - Adquisición de mercancias</option>
+            <option value="G02">G02 - Devoluciones o descuentos</option>
+            <option value="D01">D01 - Honorarios médicos</option>
+            <option value="D07">D07 - Primas por seguros</option>
+            <option value="I08">I08 - Combustible</option>
+            <option value="P01">P01 - Por definir</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Forma de Pago <span class="auto-tag" id="auto-pago" style="display:none">AUTO</span></label>
+          <select id="forma_pago">
+            <option value="01">01 - Efectivo</option>
+            <option value="03">03 - Transferencia electrónica</option>
+            <option value="04">04 - Tarjeta de crédito</option>
+            <option value="28">28 - Tarjeta de débito</option>
+            <option value="99">99 - Por definir</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Método de Pago</label>
+          <select id="metodo_pago">
+            <option value="PUE">PUE - Pago en una sola exhibición</option>
+            <option value="PPD">PPD - Pago en parcialidades o diferido</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Subtotal <span class="auto-tag" id="auto-sub" style="display:none">AUTO</span></label>
+          <input type="number" id="subtotal" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label>IVA (16%) <span class="auto-tag" id="auto-iva" style="display:none">AUTO</span></label>
+          <input type="number" id="iva" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="field">
+          <label>Total <span class="req">*</span> <span class="auto-tag" id="auto-total" style="display:none">AUTO</span></label>
+          <input type="number" id="total" placeholder="0.00" step="0.01" min="0">
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="form-grid col-full">
+        <div class="field">
+          <label>Concepto / Descripción <span class="auto-tag" id="auto-concepto" style="display:none">AUTO</span></label>
+          <textarea id="concepto" placeholder="Descripción del gasto o servicio..."></textarea>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label>No. de Rastreo / Referencia</label>
+          <input type="text" id="no_rastreo" placeholder="REF-0001234">
+        </div>
+        <div class="field">
+          <label>Moneda</label>
+          <select id="moneda">
+            <option value="MXN">MXN - Peso Mexicano</option>
+            <option value="USD">USD - Dólar Americano</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-secondary" onclick="goStep(2)">← Anterior</button>
+      <button class="btn btn-primary" onclick="goResumen()">Revisar y Confirmar →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 4: RESUMEN ══ -->
+  <div id="step-resumen">
+    <div class="resumen-card">
+      <div class="resumen-header">
+        <div class="check-circle">✓</div>
+        <h2>Resumen de Facturación</h2>
+        <p>Verifica los datos antes de enviar al SAT</p>
+      </div>
+      <div class="resumen-grid" id="resumen-grid"></div>
+      <div class="resumen-total">
+        <span>TOTAL A FACTURAR</span>
+        <strong id="resumen-total-val">$0.00</strong>
+      </div>
+    </div>
+
+    <div class="sat-redirect-box">
+      <h3>🏛️ Solicitar Factura en el SAT</h3>
+      <p>Al continuar serás redirigido al portal oficial del SAT.<br>
+         Tus datos han sido preparados para pre-llenar el formulario.</p>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:4px;">
+        <button class="btn btn-secondary" onclick="goStep(3)">← Corregir datos</button>
+        <button class="btn btn-download" onclick="descargarResumen()">⬇ Descargar Comprobante PDF</button>
+        <button class="btn btn-sat" onclick="enviarAlSAT()">🏛️ Ir al SAT a Facturar</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════════════
+// DATOS DEL TICKET (se llenan desde URL params)
+// ══════════════════════════════════════════════
+let ticketData = {};
+let currentStep = 1;
+
+// ── Leer parámetros de la URL ──────────────────
+function loadFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const data = {};
+
+  const campos = [
+    'rfc_emisor','nombre_emisor','regimen_fiscal',
+    'codigo_postal','cp_emisor',          // ✅ ambos nombres posibles
+    'direccion','direccion_emisor',       // ✅ ambos nombres posibles
+    'fecha','hora','folio','subtotal','iva','total',
+    'metodo_pago','forma_pago','moneda','uso_cfdi',
+    'concepto','tipo_ticket','tipo_ticket_detectado', // ✅ ambos nombres
+    'rfc_receptor','nombre_receptor','email_receptor',
+    'cp_receptor','solicitud_id','no_rastreo'
+  ];
+
+  campos.forEach(c => {
+    const val = params.get(c);
+    if (val && val !== 'null' && val !== 'undefined' && val !== '') {
+      data[c] = decodeURIComponent(val);
+    }
+  });
+
+  return data;
+}
+
+// ── Auto-llenar campos ─────────────────────────
+function autoFill(data) {
+  if (Object.keys(data).length === 0) return;
+
+  ticketData = data;
+  let autoCount = 0;
+
+  // Emisor
+  if (data.rfc_emisor)     { setField('rfc_emisor',          data.rfc_emisor.toUpperCase()); showAuto('auto-rfc'); autoCount++; }
+  if (data.nombre_emisor)  { setField('nombre_emisor',        data.nombre_emisor);            showAuto('auto-nombre'); autoCount++; }
+  if (data.regimen_fiscal) { setSelect('regimen_fiscal',      data.regimen_fiscal);           showAuto('auto-regimen'); autoCount++; }
+
+  // ✅ FIX: codigo_postal puede venir como "codigo_postal" o "cp_emisor"
+  const cpEmisor = data.codigo_postal || data.cp_emisor;
+  if (cpEmisor) { setField('codigo_postal_emisor', cpEmisor); showAuto('auto-cp'); autoCount++; }
+
+  // ✅ FIX: direccion puede venir como "direccion" o "direccion_emisor"
+  const dirEmisor = data.direccion || data.direccion_emisor;
+  if (dirEmisor) { setField('direccion_emisor', dirEmisor); showAuto('auto-dir'); autoCount++; }
+
+  if (data.folio)          { setField('folio',       data.folio);        showAuto('auto-folio'); autoCount++; }
+  if (data.fecha)          { setField('fecha_ticket', data.fecha);       showAuto('auto-fecha'); autoCount++; }
+
+  // Comprobante
+  if (data.uso_cfdi)       { setSelect('uso_cfdi',   data.uso_cfdi);     showAuto('auto-uso'); autoCount++; }
+  if (data.forma_pago)     { setSelect('forma_pago', data.forma_pago);   showAuto('auto-pago'); autoCount++; }
+  if (data.subtotal)       { setField('subtotal',    data.subtotal);     showAuto('auto-sub'); autoCount++; }
+  if (data.iva)            { setField('iva',         data.iva);          showAuto('auto-iva'); autoCount++; }
+  if (data.total)          { setField('total',       data.total);        showAuto('auto-total'); autoCount++; }
+
+  // ✅ FIX: concepto puede venir como "concepto" o "tipo_ticket_detectado"
+  const conceptoVal = data.concepto || data.tipo_ticket_detectado || data.tipo_ticket;
+  if (conceptoVal) { setField('concepto', conceptoVal); showAuto('auto-concepto'); autoCount++; }
+
+  if (data.moneda)         { setSelect('moneda',     data.moneda); }
+  if (data.no_rastreo)     { setField('no_rastreo',  data.no_rastreo); }
+
+  // Receptor (si viene pre-llenado)
+  if (data.rfc_receptor)   { setField('rfc_receptor',    data.rfc_receptor.toUpperCase()); }
+  if (data.nombre_receptor){ setField('nombre_receptor',  data.nombre_receptor); }
+  if (data.email_receptor) { setField('email_receptor',   data.email_receptor); }
+  if (data.cp_receptor)    { setField('cp_receptor',      data.cp_receptor); }
+
+  // Mostrar banner y preview
+  if (autoCount > 0) {
+    document.getElementById('detected-banner').style.display = 'block';
+    document.getElementById('detected-summary').textContent =
+      `${autoCount} campos pre-llenados desde tu ticket (${data.tipo_ticket || 'comprobante'}).`;
+    document.getElementById('badge-emisor').style.display = 'inline-flex';
+    document.getElementById('badge-comp').style.display = 'inline-flex';
+    renderTicketPreview(data);
+  }
+}
+
+function setField(id, val) {
+  const el = document.getElementById(id);
+  if (el && val) {
+    el.value = val;
+    el.classList.add('autofilled');
+  }
+}
+
+function setSelect(id, val) {
+  const el = document.getElementById(id);
+  if (el && val) {
+    // Intentar match exacto primero
+    for (let opt of el.options) {
+      if (opt.value === val) { el.value = val; return; }
+    }
+    // Match parcial (por si viene "EFECTIVO" en lugar de "01")
+    const mapPago = { 'EFECTIVO':'01','TRANSFERENCIA':'03','TARJETA':'04','DEBITO':'28' };
+    if (mapPago[val?.toUpperCase()]) el.value = mapPago[val.toUpperCase()];
+  }
+}
+
+function showAuto(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'inline-flex';
+}
+
+// ── Preview del ticket ─────────────────────────
+function renderTicketPreview(data) {
+  const box = document.getElementById('ticket-preview-box');
+  const preview = document.getElementById('ticket-preview');
+  
+  const campos = [
+    { label: 'RFC Emisor',  val: data.rfc_emisor,    highlight: true },
+    { label: 'Establecimiento', val: data.nombre_emisor },
+    { label: 'Fecha',       val: data.fecha },
+    { label: 'Folio',       val: data.folio },
+    { label: 'Total',       val: data.total ? `$${parseFloat(data.total).toFixed(2)}` : null, highlight: true },
+    { label: 'IVA',         val: data.iva ? `$${parseFloat(data.iva).toFixed(2)}` : null },
+    { label: 'Tipo',        val: data.tipo_ticket },
+    { label: 'Forma Pago',  val: data.metodo_pago },
+  ];
+
+  preview.innerHTML = campos.map(c => `
+    <div class="ticket-field">
+      <div class="ticket-field-label">${c.label}</div>
+      <div class="ticket-field-value ${c.highlight ? 'highlight' : ''} ${!c.val ? 'null' : ''}">
+        ${c.val || 'No detectado'}
+      </div>
+    </div>
+  `).join('');
+
+  box.style.display = 'block';
+}
+
+// ── Navegación steps ───────────────────────────
+function goStep(n) {
+  if (n > 1 && !validateStep(currentStep)) return;
+
+  // Ocultar todo
+  [1,2,3].forEach(i => {
+    document.getElementById(`step-${i}`)?.classList.remove('active');
+    document.getElementById(`st${i}`)?.classList.remove('active', 'done');
+  });
+  document.getElementById('step-resumen').style.display = 'none';
+
+  // Marcar done los anteriores
+  for (let i = 1; i < n; i++) {
+    document.getElementById(`st${i}`)?.classList.add('done');
+    const numEl = document.querySelector(`#st${i} .step-num`);
+    if (numEl) numEl.textContent = '✓';
+  }
+
+  currentStep = n;
+
+  if (n <= 3) {
+    document.getElementById(`step-${n}`).classList.add('active');
+    document.getElementById(`st${n}`).classList.add('active');
+  }
+}
+
+function goResumen() {
+  if (!validateStep(3)) return;
+
+  [1,2,3].forEach(i => {
+    document.getElementById(`step-${i}`)?.classList.remove('active');
+    document.getElementById(`st${i}`)?.classList.remove('active');
+    document.getElementById(`st${i}`)?.classList.add('done');
+    const numEl = document.querySelector(`#st${i} .step-num`);
+    if (numEl) numEl.textContent = '✓';
+  });
+
+  document.getElementById('st4').classList.add('active');
+  document.getElementById('step-resumen').style.display = 'block';
+  currentStep = 4;
+
+  renderResumen();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Validación básica ──────────────────────────
+function validateStep(step) {
+  const reqs = {
+    1: [['rfc_emisor','RFC del emisor'], ['nombre_emisor','Nombre del emisor']],
+    2: [['rfc_receptor','RFC del receptor'], ['nombre_receptor','Nombre del receptor'], ['email_receptor','Email'], ['cp_receptor','Código postal receptor']],
+    3: [['total','Total']],
+  };
+
+  for (const [id, label] of (reqs[step] || [])) {
+    const el = document.getElementById(id);
+    if (!el?.value?.trim()) {
+      showToast(`⚠️ El campo "${label}" es requerido`);
+      el?.focus();
+      return false;
+    }
+  }
+  return true;
+}
+
+// ── Resumen ────────────────────────────────────
+function renderResumen() {
+  const items = [
+    { label: 'RFC Emisor',      val: v('rfc_emisor'),         mono: true },
+    { label: 'Emisor',          val: v('nombre_emisor') },
+    { label: 'RFC Receptor',    val: v('rfc_receptor'),       mono: true },
+    { label: 'Receptor',        val: v('nombre_receptor') },
+    { label: 'Uso CFDI',        val: v('uso_cfdi') },
+    { label: 'Forma de Pago',   val: v('forma_pago') },
+    { label: 'Folio Ticket',    val: v('folio') || '—',       mono: true },
+    { label: 'Fecha Ticket',    val: v('fecha_ticket') || '—' },
+    { label: 'Email Receptor',  val: v('email_receptor') },
+    { label: 'C.P. Receptor',   val: v('cp_receptor'),        mono: true },
+    { label: 'Subtotal',        val: `$${parseFloat(v('subtotal')||'0').toFixed(2)}`, mono: true },
+    { label: 'IVA',             val: `$${parseFloat(v('iva')||'0').toFixed(2)}`,      mono: true },
+  ];
+
+  document.getElementById('resumen-grid').innerHTML = items.map(i =>
+    `<div class="resumen-item"><label>${i.label}</label><span class="${i.mono ? 'mono' : ''}">${i.val || '—'}</span></div>`
+  ).join('');
+
+  const total = parseFloat(v('total') || '0');
+  document.getElementById('resumen-total-val').textContent = `$${total.toFixed(2)}`;
+}
+
+function v(id) { return document.getElementById(id)?.value?.trim() || ''; }
+
+// ── Descargar resumen como PDF (impresión) ─────
+function descargarResumen() {
+  // Construir HTML del comprobante para impresión
+  const total  = parseFloat(v('total')    || '0').toFixed(2);
+  const sub    = parseFloat(v('subtotal') || '0').toFixed(2);
+  const iva    = parseFloat(v('iva')      || '0').toFixed(2);
+  const folio  = v('folio') || '—';
+  const fecha  = v('fecha_ticket') || new Date().toLocaleDateString('es-MX');
+
+  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8">
+  <title>Comprobante CFDI - ${folio}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 24px; color: #1A2438; font-size: 12px; }
+    .header { background: #002B5B; color: white; padding: 16px 20px; border-radius: 6px; margin-bottom: 16px; }
+    .header h1 { font-size: 16px; margin: 0 0 4px; }
+    .header p  { font-size: 10px; margin: 0; opacity: 0.7; }
+    .badge { background: #C8A84B; color: #002B5B; padding: 3px 8px; border-radius: 10px; font-size: 10px; font-weight: bold; float:right; margin-top:-2px; }
+    .status { background: #E6F4ED; border: 1px solid #1A7A4A; color: #1A7A4A; padding: 8px 12px; border-radius: 4px; margin-bottom: 16px; font-weight: bold; font-size: 11px; }
+    .section-title { background: #002B5B; color: white; padding: 6px 12px; font-size: 11px; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 1px; border-radius: 4px 4px 0 0; }
+    .section-body { border: 1px solid #DDE3EC; border-top: none; padding: 10px 12px; margin-bottom: 14px; border-radius: 0 0 4px 4px; }
+    .row { display: flex; gap: 16px; margin-bottom: 6px; }
+    .field { flex: 1; }
+    .field label { display: block; font-size: 9px; color: #6B7A99; text-transform: uppercase; font-weight: bold; margin-bottom: 2px; }
+    .field span  { font-size: 12px; font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+    th { background: #dce8f5; color: #003876; font-size: 10px; text-align: left; padding: 6px 8px; }
+    td { padding: 6px 8px; border-bottom: 1px solid #EEF2FF; font-size: 11px; }
+    .total-row { background: #002B5B; color: white; }
+    .total-row td { font-weight: bold; font-size: 14px; padding: 10px 8px; }
+    .footer { margin-top: 20px; border-top: 1px solid #DDE3EC; padding-top: 12px; font-size: 9px; color: #6B7A99; text-align: center; }
+    @media print { body { padding: 0; } }
+  </style></head><body>
+  <div class="header">
+    <span class="badge">CFDI 4.0</span>
+    <h1>Comprobante Fiscal Digital (CFDI)</h1>
+    <p>Servicio de Administración Tributaria · México</p>
+  </div>
+  <div class="status">✓ COMPROBANTE GENERADO — PENDIENTE DE TIMBRADO POR PAC</div>
+  <div class="section-title">EMISOR</div>
+  <div class="section-body">
+    <div class="row">
+      <div class="field"><label>RFC Emisor</label><span>${v('rfc_emisor') || '—'}</span></div>
+      <div class="field"><label>Nombre / Razón Social</label><span>${v('nombre_emisor') || '—'}</span></div>
+      <div class="field"><label>Régimen Fiscal</label><span>${v('regimen_fiscal') || '—'}</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Código Postal</label><span>${v('codigo_postal_emisor') || '—'}</span></div>
+      <div class="field"><label>Folio Ticket</label><span>${folio}</span></div>
+      <div class="field"><label>Fecha Ticket</label><span>${fecha}</span></div>
+    </div>
+  </div>
+  <div class="section-title">RECEPTOR</div>
+  <div class="section-body">
+    <div class="row">
+      <div class="field"><label>RFC Receptor</label><span>${v('rfc_receptor') || '—'}</span></div>
+      <div class="field"><label>Nombre / Razón Social</label><span>${v('nombre_receptor') || '—'}</span></div>
+      <div class="field"><label>Email</label><span>${v('email_receptor') || '—'}</span></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Código Postal</label><span>${v('cp_receptor') || '—'}</span></div>
+      <div class="field"><label>Régimen Fiscal</label><span>${v('regimen_receptor') || '—'}</span></div>
+      <div class="field"><label>Uso CFDI</label><span>${v('uso_cfdi') || 'G03'}</span></div>
+    </div>
+  </div>
+  <div class="section-title">CONCEPTOS Y TOTALES</div>
+  <table>
+    <tr><th>Descripción</th><th>Forma de Pago</th><th>Método Pago</th><th>Moneda</th></tr>
+    <tr>
+      <td>${v('concepto') || 'Gasto general'}</td>
+      <td>${v('forma_pago') || '01'}</td>
+      <td>${v('metodo_pago') || 'PUE'}</td>
+      <td>${v('moneda') || 'MXN'}</td>
+    </tr>
+    <tr><td colspan="3" style="text-align:right; color:#6B7A99;">Subtotal:</td><td><b>$${sub}</b></td></tr>
+    <tr><td colspan="3" style="text-align:right; color:#6B7A99;">IVA (16%):</td><td><b>$${iva}</b></td></tr>
+    <tr class="total-row"><td colspan="3">TOTAL A FACTURAR</td><td>$${total}</td></tr>
+  </table>
+  <div class="footer">
+    Este documento es una representación impresa de un CFDI pre-llenado.<br>
+    Para ser válido fiscalmente debe ser timbrado por un PAC autorizado por el SAT.<br>
+    Generado el ${new Date().toLocaleString('es-MX')}
+  </div>
+  </body></html>`;
+
+  // Abrir en nueva ventana e imprimir como PDF
+  const win = window.open('', '_blank', 'width=800,height=900');
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+  setTimeout(() => {
+    win.print(); // El navegador ofrece "Guardar como PDF"
+  }, 500);
+
+  showToast('✓ Abriendo comprobante para descargar...');
+}
+
+// ── Enviar al SAT ──────────────────────────────
+function enviarAlSAT() {
+  const params = new URLSearchParams({
+    rfcEmisor:          v('rfc_emisor'),
+    nombreEmisor:       v('nombre_emisor'),
+    rfcReceptor:        v('rfc_receptor'),
+    nombreReceptor:     v('nombre_receptor'),
+    email:              v('email_receptor'),
+    codigoPostal:       v('cp_receptor'),
+    regimenFiscal:      v('regimen_receptor'),
+    usoCfdi:            v('uso_cfdi'),
+    formaPago:          v('forma_pago'),
+    total:              v('total'),
+    folio:              v('folio'),
+    concepto:           v('concepto'),
+  });
+
+  // Abrir SAT en nueva pestaña
+  const satUrl = `https://www.sat.gob.mx/aplicacion/operacion/66288/consulta-tu-factura`;
+  window.open(satUrl, '_blank');
+
+  showToast('✓ Abriendo portal del SAT...');
+}
+
+// ── Toast ──────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 3000);
+}
+
+// ══ INICIALIZACIÓN ══
+window.addEventListener('DOMContentLoaded', () => {
+  const data = loadFromUrl();
+  autoFill(data);
+});
+</script>
+</body>
+</html>

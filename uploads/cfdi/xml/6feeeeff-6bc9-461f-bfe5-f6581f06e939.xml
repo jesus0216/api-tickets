@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cfdi:Comprobante xmlns:cfdi="http://www.sat.gob.mx/cfd/4" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sat.gob.mx/cfd/4 http://www.sat.gob.mx/sitio_internet/cfd/4/cfdv40.xsd" Version="4.0" Fecha="2026-03-16T22:31:45" Folio="1234 567898 01" Serie="" FormaPago="01" MetodoPago="PUE" TipoDeComprobante="I" SubTotal="231.04" Total="268.00">
+  <cfdi:Emisor Rfc="XAXX010101000" Nombre="ZARA MEXICO" RegimenFiscal="Régimen General de Ley Personas Morales"/>
+  <cfdi:Receptor Rfc="LAUGF0041001LL04D" Nombre="DITTA CONSULTING RH" UsoCFDI="G03"/>
+  <cfdi:Conceptos>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SNZ 16.00 1.19 T *IMP UO PRECIO IMPORTE T" ValorUnitario="16.00" Importe="16.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SNZ 40.00 1.00 T *IMP UO PRECIO IMPORTE T" ValorUnitario="40.00" Importe="40.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SNZ 36.00 1.00 T *IMP UO PRECIO IMPORTE T" ValorUnitario="36.00" Importe="36.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SNZ 36.00 1.00 T *IMP UO PRECIO IMPORTE T" ValorUnitario="36.00" Importe="36.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SNZ 40.00 1.00 T *IMP UO PRECIO IMPORTE T" ValorUnitario="40.00" Importe="40.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SNZ 32.00 1.00 T *IMP UO PRECIO IMPORTE T" ValorUnitario="32.00" Importe="32.00"/>
+    <cfdi:Concepto ClaveProdServ="01010101" Cantidad="1" ClaveUnidad="ACT" Unidad="Pieza" Descripcion="SALDALIA" ValorUnitario="19.04" Importe="19.04"/>
+  </cfdi:Conceptos>
+  <cfdi:Impuestos TotalImpuestosTrasladados="36.96">
+    <cfdi:Traslados>
+      <cfdi:Traslado Base="231.04" Impuesto="002" TipoFactor="Tasa" TasaOCuota="0.160000" Importe="36.96"/>
+    </cfdi:Traslados>
+  </cfdi:Impuestos>
+</cfdi:Comprobante>

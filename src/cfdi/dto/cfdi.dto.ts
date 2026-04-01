@@ -11,6 +11,8 @@ export class CfdiDto {
         rfc: string;
         nombre: string;
         uso_cfdi: string;
+        nombre_personal?: string; // Para mostrar en PDF
+        razon_social?: string;    // Para mostrar en PDF
     };
     
     // Datos del comprobante
